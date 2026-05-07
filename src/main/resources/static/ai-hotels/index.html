@@ -133,7 +133,12 @@
                     , headers: {'Content-Type': 'application/json'}
                     , body: JSON.stringify({
                         conversationId: conversationId, question: user.content
-                        , enableThinking: enableThinking, enableSearch: enableSearch
+                        , extraBody: {
+                            enable_thinking: enableThinking
+                            , thinking: {type: enableSearch ? 'enabled' : 'disabled'}
+                            , enable_search: enableSearch
+                            , web_search: {enable: enableSearch}
+                        }
                     })
                     , onopen: function (response) {
                         if (!response.ok) throw new Error(`URL ${response.status} ${response.statusText}`);
